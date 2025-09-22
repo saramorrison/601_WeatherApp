@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather App</title>
+  </head>
+
+
+  <body>
+
+      <script type="module">
+            import { findLocation , userInput} from './weatherfunctions.js';
+            window.addEventListener('DOMContentLoaded', () => {
+              findLocation();
+              document.getElementById('submitManual').addEventListener('click', userInput);         
+            });
+      </script>
+
+    <h3>Your Weather and Forecast</h3>
+
+    <div id="output">Getting your location...</div>
+    <br>
+
+    <div id="manualInput">
+      <label>
+        Latitude:
+        <input type="text" id="latitude" placeholder="Enter your latitude">
+      </label>
+      <br>
+      <label>
+        Longitude:
+        <input type="text" id="longitude" placeholder="Enter your longitude">
+      </label>
+      <br><br>
+      <button id="submitManual">Submit Location</button>
+    </div>
+
+    <div id="Temperature"></div>
+    <h4>Here's the forecast for the next 5 days!</h4>
+    <div id="Forecast"></div>
+
+    <script type="module" src="./weatherfunctions.js"></script>
+
+  </body>
+</html>
